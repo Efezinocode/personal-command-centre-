@@ -1,21 +1,23 @@
-# Personal Command Centre
+# Samuel's Personal Command Centre
 
-A mobile-first personal productivity dashboard for tasks, calendar events, projects, reminders, daily routines, notes and goals.
+A mobile-first personal dashboard for tasks, calendar events, projects, reminders, daily routines, notes and goals.
 
-## Deployment
+## Restored workspace
 
-This repository contains the static application source bundle in `site-source.tar.gz`. Vercel runs `npm run build`; the build script unpacks the static files into `dist/`.
+This version restores the original pre-filled workspace from the supplied source: the eight projects, detailed task guides, seven-day schedule, calendar events, reminders and daily checklist. The app adds the next seven days as dates advance and checks schedule keys before inserting defaults, so refreshing does not duplicate the same entries.
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- No environment variables or API keys are required.
+The app preserves existing browser records and migrates the previous `samuelCC` local-storage key into `personalCommandCentre` when needed. User-created tasks, notes, goals and other records remain stored in that browser.
 
-## Data and privacy
+## Privacy
 
-Workspace information is saved in the browser's local storage on the current device. There is no account system, remote database, or cross-device sync. Exported JSON backups contain workspace information and should be kept private.
+The pre-filled timetable and project details are included in source code. This GitHub repository is public, and the website has no sign-in screen. Anyone can inspect the repository and read those defaults. Make the repository private and add website authentication or deployment protection before treating this as confidential.
 
-This is a public website because the linked GitHub repository is public. Anyone with the URL can open the app. Do not enter confidential or sensitive information on shared devices.
+There is no account system, remote database or cross-device sync. JSON backups are unencrypted and should be kept private.
 
-## Reminder limits
+## Reminders
 
-The app checks reminders while it is open. This version does not send scheduled push notifications after the app or browser is closed. That would require a separately authenticated backend, durable storage and a scheduler.
+Browser notifications are checked while the app is open. This static deployment does not send scheduled push notifications after the app or browser is closed; that requires an authenticated backend, durable storage and a scheduler.
+
+## Vercel
+
+Vercel runs `npm run build` and serves the generated `dist/` directory. No environment variables or API keys are required.

@@ -1,0 +1,260 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>Samuel's Command Centre</title>
+<style>
+:root{--bg:#0b1220;--p:#121d2e;--p2:#1a2a40;--line:#2a3b53;--txt:#edf3fb;--muted:#9aabc1;--blue:#4b91e8;--green:#45c69a;--red:#ed8188}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,sans-serif}.app{max-width:1100px;margin:auto;min-height:100vh;display:grid;grid-template-columns:230px 1fr}.side{background:#0e1929;border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh}.brand{padding:8px 10px 25px;font-weight:800;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-weight:400;letter-spacing:0}.nav{width:100%;display:block;text-align:left;padding:11px 13px;margin:3px 0;border:0;border-radius:11px;background:none;color:#afc0d5}.nav.active,.nav:hover{background:#1c304b;color:white}.navlabel{color:#71839b;font-size:10px;letter-spacing:1.4px;padding:15px 12px 5px}main{padding:25px clamp(14px,4vw,38px) 95px;min-width:0}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.top{margin-bottom:25px}.muted,.meta{color:var(--muted)}.muted{font-size:12px}h1{font-size:29px;margin:2px 0}h2{font-size:20px;margin:0}h3{margin:0 0 10px}.btn{border:1px solid var(--line);background:var(--p2);color:var(--txt);padding:10px 13px;border-radius:11px;font-weight:650}.primary{background:#347bd0;border-color:#347bd0;color:white}.danger{color:#ff9da2}.view{display:none}.view.active{display:block}.grid{display:grid;gap:13px}.stats{grid-template-columns:repeat(4,1fr);margin-bottom:15px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--p);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.statnum{font-size:28px;font-weight:800;margin:5px 0}.list{display:grid;gap:9px;margin-top:13px}.item{display:flex;align-items:flex-start;gap:10px;background:var(--p2);border:1px solid #263950;padding:12px;border-radius:12px}.body{flex:1;min-width:0}.itemtitle{font-weight:650;overflow-wrap:anywhere}.meta{font-size:11px;margin-top:4px}.check{accent-color:var(--green);width:19px;height:19px}.pill{font-size:10px;padding:3px 8px;border-radius:20px;background:#2c4564}.high{background:#542d39;color:#ffc0c4}.medium{background:#50412b;color:#ffdc9e}.low{background:#21483d;color:#a5f0d3}.empty{padding:25px;text-align:center;border:1px dashed #3a4d65;border-radius:13px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.field{background:#0c1727;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--txt);min-width:0;width:100%}.toolbar .field{width:auto;flex:1}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formrow{margin-bottom:10px}.formrow label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.span{grid-column:1/-1}textarea{resize:vertical}.progress{height:8px;background:#2b3c52;border-radius:20px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--blue)}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick button{padding:15px 5px;border:1px solid var(--line);border-radius:12px;background:var(--p2);color:var(--txt)}.quick b{display:block;font-size:19px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{padding:10px 2px;border:1px solid transparent;border-radius:8px;background:var(--p2);color:var(--txt);min-height:43px}.day.today{border-color:var(--blue)}.day.sel{background:#244b78}.dayname{text-align:center;color:var(--muted);font-size:11px;padding:7px 0}.dot{display:block;width:5px;height:5px;border-radius:50%;background:var(--green);margin:4px auto 0}.mobile{display:none}.modalback{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:flex-end;justify-content:center;padding:12px}.modalback.show{display:flex}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--p);border:1px solid var(--line);border-radius:20px;padding:18px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.toast{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#294361;padding:11px 16px;border-radius:12px;z-index:20}
+@media(max-width:760px){.app{display:block}.side{display:none}main{padding:18px 13px 100px}.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0e1929;border-top:1px solid var(--line);z-index:5;justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom));overflow:auto}.mobile button{background:none;border:0;color:#9badc2;font-size:10px;min-width:50px}.mobile button span{display:block;font-size:18px}.mobile button.active{color:#70b1ff}.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.formgrid{grid-template-columns:1fr}.span{grid-column:auto}}
+@media(min-width:761px){.modalback{align-items:center}}
+</style></head><body><div class="app"><aside class="side"><div class="brand">SA · COMMAND CENTRE<small>Samuel's personal workspace</small></div><div class="navlabel">WORKSPACE</div><button class="nav active" data-view="dashboard">⌂ &nbsp; Dashboard</button><button class="nav" data-view="tasks">☑ &nbsp; Tasks</button><button class="nav" data-view="calendar">▦ &nbsp; Calendar</button><button class="nav" data-view="projects">▣ &nbsp; Projects</button><button class="nav" data-view="reminders">◷ &nbsp; Reminders</button><div class="navlabel">PERSONAL</div><button class="nav" data-view="routine">↻ &nbsp; Daily routine</button><button class="nav" data-view="notes">▤ &nbsp; Notes & ideas</button><button class="nav" data-view="goals">◎ &nbsp; Goals & progress</button><div class="navlabel">MANAGE</div><button class="nav" data-view="settings">⚙ &nbsp; Settings & backup</button></aside>
+<main><header class="top"><div><div class="muted" id="dateLabel"></div><h1 id="heading">Good day, Samuel.</h1></div><button class="btn primary" id="addTop">＋ Add new</button></header>
+<section class="view active" id="v-dashboard"><div class="grid stats"><div class="card"><div class="muted">Tasks due today</div><div class="statnum" id="sToday">0</div><div class="muted">Today's priorities</div></div><div class="card"><div class="muted">Completed tasks</div><div class="statnum" id="sDone">0</div><div class="muted">All-time progress</div></div><div class="card"><div class="muted">Active projects</div><div class="statnum" id="sProjects">0</div><div class="muted">Work in motion</div></div><div class="card"><div class="muted">Open reminders</div><div class="statnum" id="sRem">0</div><div class="muted">Don't forget these</div></div></div>
+<div class="card"><h3>Quick actions</h3><div class="quick"><button data-add="task"><b>☑</b>New task</button><button data-add="event"><b>▦</b>New event</button><button data-add="project"><b>▣</b>New project</button><button data-add="note"><b>▤</b>Quick note</button></div></div>
+<div class="grid two" style="margin-top:14px"><div class="card"><div class="row"><h3>Today's tasks</h3><button class="btn" data-go="tasks">View all</button></div><div id="dTasks" class="list"></div></div><div class="card"><div class="row"><h3>Coming up</h3><button class="btn" data-go="calendar">Calendar</button></div><div id="dEvents" class="list"></div></div></div><div class="row" style="margin:22px 0 10px"><h3>Project overview</h3><button class="btn" data-go="projects">All projects</button></div><div id="dProjects" class="grid three"></div></section>
+<section class="view" id="v-tasks"><div class="row"><div><h2>Tasks</h2><p class="muted">Capture actions, set deadlines and track completion.</p></div><button class="btn primary" data-add="task">＋ New task</button></div><div class="toolbar"><input class="field" id="taskQ" placeholder="Search tasks"><select class="field" id="taskF"><option value="all">All tasks</option><option value="open">Not completed</option><option value="done">Completed</option><option value="today">Due today</option><option value="overdue">Overdue</option><option value="scheduled">Weekly schedule</option></select><select class="field" id="taskS"><option value="date">Due date</option><option value="priority">Priority</option><option value="new">Recently added</option></select></div><div id="taskList" class="list"></div></section>
+<section class="view" id="v-calendar"><div class="row"><div><h2>Calendar</h2><p class="muted">Events and plans by date.</p></div><button class="btn primary" data-add="event">＋ Add event</button></div><div class="card" style="margin-top:14px"><div class="row" style="margin-bottom:12px"><button class="btn" id="prev">‹</button><b id="month"></b><button class="btn" id="next">›</button></div><div class="calendar" id="cal"></div></div><h3 id="dayTitle" style="margin-top:20px">Selected day</h3><div id="dayList" class="list"></div></section>
+<section class="view" id="v-projects"><div class="row"><div><h2>Projects</h2><p class="muted">Organise your bigger responsibilities and ideas.</p></div><button class="btn primary" data-add="project">＋ New project</button></div><div class="toolbar"><input class="field" id="projectQ" placeholder="Search projects"><select class="field" id="projectF"><option value="all">All projects</option><option>Active</option><option>On hold</option><option>Completed</option></select></div><div id="projectList" class="grid two"></div></section>
+<section class="view" id="v-reminders"><div class="row"><div><h2>Reminders</h2><p class="muted">Follow-ups and important things not to forget.</p></div><button class="btn primary" data-add="reminder">＋ New reminder</button></div><div class="card" style="margin:14px 0"><b>Reminder notifications</b><p class="muted" id="notifyStatus">Checking notification support…</p><div class="toolbar"><button class="btn primary" id="notify">Set up notifications</button><button class="btn" id="testNotify">Send test</button></div><p class="muted">On this device: reminders can alert while this page is open. Background alerts while the site is closed need the hosted push service configured in the included server files.</p></div><div id="reminderList" class="list"></div></section>
+<section class="view" id="v-routine"><div class="row"><div><h2>Daily routine</h2><p class="muted">Your daily checklist. Your dated timetable is also available in Tasks and Calendar, grouped under Projects.</p></div><button class="btn" id="resetRoutine">Reset today</button></div><div class="card" style="margin-top:14px"><div class="row"><b id="routineDate"></b><span class="pill" id="routinePct">0%</span></div><div class="progress"><i id="routineBar" style="width:0%"></i></div><div id="routineList" class="list"></div><div class="toolbar"><input class="field" id="routineNew" placeholder="Add routine item"><button class="btn primary" id="routineAdd">Add</button></div></div></section>
+<section class="view" id="v-notes"><div class="row"><div><h2>Notes & ideas</h2><p class="muted">Save thoughts, plans, links and ideas.</p></div><button class="btn primary" data-add="note">＋ New note</button></div><div class="toolbar"><input class="field" id="noteQ" placeholder="Search notes"></div><div id="noteList" class="grid two"></div></section>
+<section class="view" id="v-goals"><div class="row"><div><h2>Goals & progress</h2><p class="muted">Make long-term targets visible and measurable.</p></div><button class="btn primary" data-add="goal">＋ New goal</button></div><div id="goalList" class="grid two" style="margin-top:14px"></div></section>
+<section class="view" id="v-settings"><h2>Settings & backup</h2><p class="muted">Manage your profile and protect your information.</p><div class="card" style="margin-top:14px"><h3>Profile</h3><div class="formrow"><label class="muted">Display name</label><input class="field" id="profile"></div><button class="btn primary" id="saveProfile">Save profile</button></div><div class="card" style="margin-top:14px"><h3>Backup</h3><p class="muted">Export all your tasks, calendar items, projects, reminders, routine, notes and goals to a JSON file. Import a backup to restore it.</p><div class="toolbar"><button class="btn primary" id="export">Export backup</button><label class="btn" for="import" style="padding:10px">Import backup</label><input id="import" type="file" accept="application/json" hidden></div></div><div class="card" style="margin-top:14px"><h3>Storage & privacy</h3><p class="muted">Data is saved in this browser on this device only. It does not automatically sync to other devices. Export backups regularly.</p><button class="btn danger" id="clear">Delete all workspace data</button></div><div class="card" style="margin-top:14px"><h3>Notification setup</h3><p class="muted">Allow notifications in Chrome and keep this app hosted over HTTPS. For alerts while the app is closed, deploy the included push server and connect it to this app. Browser and Android battery settings can still affect delivery.</p></div></section>
+</main></div><nav class="mobile"><button class="active" data-view="dashboard"><span>⌂</span>Home</button><button data-view="tasks"><span>☑</span>Tasks</button><button data-view="calendar"><span>▦</span>Calendar</button><button data-view="projects"><span>▣</span>Projects</button><button data-view="more"><span>•••</span>More</button></nav>
+<div class="modalback" id="back"><div class="modal"><div class="row"><h2 id="modalTitle">New item</h2><button class="btn" id="close">×</button></div><form id="form"><div id="fields"></div><div class="modalactions"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn primary">Save</button></div></form></div></div><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)},uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+const fresh=()=>({tasks:[],events:[],projects:[],reminders:[],notes:[],goals:[],routine:[{id:uid(),title:"Plan the day",done:false},{id:uid(),title:"Work on SentinelX",done:false},{id:uid(),title:"Learn or practise a skill",done:false},{id:uid(),title:"Review the day",done:false}],routineDate:today(),profile:{name:"Samuel"}});
+const STORAGE_KEY="personalCommandCentre";let db;try{const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("samuelCC");db=Object.assign(fresh(),JSON.parse(saved||"{}"));if(!db.profile)db.profile={name:"Samuel"};if(!db.profile.name)db.profile.name="Samuel"}catch(e){db=fresh()}
+let view="dashboard",edit=null,monthDate=new Date(),selected=today();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"No date";
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db))}catch(e){say("Could not save this workspace on this device.")}render()}
+function say(t){let x=$("#toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2200)}
+function go(v){if(v==="more")v="settings";view=v;$$(".view").forEach(x=>x.classList.toggle("active",x.id==="v-"+v));$$("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===v));let names={dashboard:`Good day, ${esc(db.profile.name||"Samuel")}.`,tasks:"Your tasks",calendar:"Your calendar",projects:"Your projects",reminders:"Your reminders",routine:"Your daily routine",notes:"Your notes & ideas",goals:"Your goals",settings:"Workspace settings"};$("#heading").innerHTML=names[v];scrollTo(0,0)}
+$$("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+function modal(type,id){edit={type,id};let key={task:"tasks",event:"events",project:"projects",reminder:"reminders",note:"notes",goal:"goals"}[type],o=id?db[key].find(x=>x.id===id):{};let fields="";const inp=(n,v="",t="text",req=false)=>`<div class="formrow"><label>${n}</label><input class="field" name="${n.toLowerCase().replaceAll(" ","_")}" type="${t}" value="${esc(v)}" ${req?"required":""}></div>`,area=(n,v="")=>`<div class="formrow span"><label>${n}</label><textarea class="field" rows="4" name="${n.toLowerCase().replaceAll(" ","_")}">${esc(v)}</textarea></div>`;
+if(type==="task")fields=`<div class="formgrid">${inp("Title",o.title,"text",true)}${inp("Due date",o.due||today(),"date")}${inp("Time",o.time||"","time")}<div class="formrow"><label>Priority</label><select class="field" name="priority"><option ${o.priority==="Low"?"selected":""}>Low</option><option ${!o.priority||o.priority==="Medium"?"selected":""}>Medium</option><option ${o.priority==="High"?"selected":""}>High</option></select></div><div class="formrow"><label>Project</label><select class="field" name="project"><option value="">None</option>${db.projects.map(p=>`<option value="${p.id}" ${o.project===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select></div>${area("Description",o.description||"")}</div>`;
+if(type==="event")fields=`<div class="formgrid">${inp("Title",o.title,"text",true)}${inp("Date",o.date||selected,"date",true)}${inp("Time",o.time||"09:00","time")}${inp("Location",o.location)}${area("Details",o.details||"")}</div>`;
+if(type==="project")fields=`<div class="formgrid">${inp("Name",o.name,"text",true)}<div class="formrow"><label>Status</label><select class="field" name="status"><option ${!o.status||o.status==="Active"?"selected":""}>Active</option><option ${o.status==="On hold"?"selected":""}>On hold</option><option ${o.status==="Completed"?"selected":""}>Completed</option></select></div>${inp("Target date",o.target,"date")}${inp("Progress",o.progress??0,"number")} ${area("Description",o.description||"")}</div>`;
+if(type==="reminder")fields=`<div class="formgrid">${inp("Title",o.title,"text",true)}${inp("Date",o.date||today(),"date")}${inp("Time",o.time||"09:00","time")}${area("Details",o.details||"")}</div>`;
+if(type==="note")fields=`<div class="formgrid">${inp("Title",o.title,"text",true)}${inp("Tag",o.tag||"Personal")}${area("Content",o.content||"")}</div>`;
+if(type==="goal")fields=`<div class="formgrid">${inp("Title",o.title,"text",true)}${inp("Target date",o.target,"date")}${inp("Progress",o.progress??0,"number")}${area("Next step / why it matters",o.details||"")}</div>`;
+$("#modalTitle").textContent=(id?"Edit ":"New ")+type;$("#fields").innerHTML=fields;$("#back").classList.add("show")}
+function close(){edit=null;$("#back").classList.remove("show")}$("#close").onclick=$("#cancel").onclick=close;$("#back").onclick=e=>{if(e.target.id==="back")close()};
+$("#form").onsubmit=e=>{e.preventDefault();if(!edit)return;let {type,id}=edit,key={task:"tasks",event:"events",project:"projects",reminder:"reminders",note:"notes",goal:"goals"}[type],v=Object.fromEntries(new FormData(e.target)),old=id?db[key].find(x=>x.id===id):{},o={...old,id:id||uid(),created:old.created||Date.now()};
+if(type==="task")Object.assign(o,{title:v.title,due:v.due,time:v.time,priority:v.priority,project:v.project,description:v.description,done:!!old.done});
+if(type==="event")Object.assign(o,{title:v.title,date:v.date,time:v.time,location:v.location,details:v.details});
+if(type==="project")Object.assign(o,{name:v.name,status:v.status,target:v.target,progress:Math.max(0,Math.min(100,+v.progress||0)),description:v.description});
+if(type==="reminder")Object.assign(o,{title:v.title,date:v.date,time:v.time,details:v.details,done:!!old.done});
+if(type==="note")Object.assign(o,{title:v.title,tag:v.tag,content:v.content});
+if(type==="goal")Object.assign(o,{title:v.title,target:v.target,progress:Math.max(0,Math.min(100,+v.progress||0)),details:v.next_step_why_it_matters});
+let i=db[key].findIndex(x=>x.id===id);if(i<0)db[key].unshift(o);else db[key][i]=o;close();save();say("Saved successfully")};
+function taskHtml(t){return `<div class="item"><input type="checkbox" class="check" data-task="${t.id}" ${t.done?"checked":""}><div class="body"><div class="itemtitle" style="${t.done?"text-decoration:line-through;opacity:.5":""}">${esc(t.title)}</div>${t.description?`<div class="meta" style="white-space:pre-line;margin-top:5px">${esc(t.description.split("\\n").slice(0,2).join("\\n"))}${t.description.split("\\n").length>2?"…":""}</div>`:""}<div class="meta">${fmt(t.due)} ${t.time? "· "+esc(t.time):""} · ${esc(t.priority)} priority ${t.project?"· "+esc(db.projects.find(p=>p.id===t.project)?.name||""):""}</div></div><span class="pill ${t.priority.toLowerCase()}">${esc(t.priority)}</span><button class="btn" data-edit="task:${t.id}">⋯</button></div>`}
+function eventHtml(x){return `<div class="item"><div class="body"><b>${esc(x.title)}</b><div class="meta">${fmt(x.date)} ${x.time||""} ${x.location||""}</div></div><button class="btn" data-edit="event:${x.id}">⋯</button></div>`}
+function render(){
+let open=db.tasks.filter(t=>!t.done),due=open.filter(t=>t.due===today());$("#sToday").textContent=due.length;$("#sDone").textContent=db.tasks.filter(t=>t.done).length;$("#sProjects").textContent=db.projects.filter(p=>p.status!=="Completed").length;$("#sRem").textContent=db.reminders.filter(r=>!r.done).length;
+$("#dTasks").innerHTML=due.length?due.slice(0,5).map(taskHtml).join():'<div class="empty">No tasks due today. Add a task when something needs doing.</div>';
+let up=[...db.events.map(x=>({...x,kind:"Event"})),...db.reminders.filter(x=>!x.done).map(x=>({...x,kind:"Reminder"}))].filter(x=>x.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);$("#dEvents").innerHTML=up.map(x=>`<div class="item"><div class="body"><b>${esc(x.title)}</b><div class="meta">${x.kind} · ${fmt(x.date)} ${x.time||""}</div></div></div>`).join()||'<div class="empty">Nothing coming up.</div>';
+$("#dProjects").innerHTML=db.projects.filter(p=>p.status!=="Completed").slice(0,3).map(p=>`<div class="card"><b>${esc(p.name)}</b><div class="progress"><i style="width:${p.progress}%"></i></div><div class="muted">${p.progress}% · ${esc(p.status)}</div></div>`).join()||'<div class="empty">Add your first project.</div>';
+let q=$("#taskQ").value.toLowerCase(),f=$("#taskF").value,s=$("#taskS").value,ts=db.tasks.filter(t=>(t.title+" "+(t.description||"")).toLowerCase().includes(q)).filter(t=>f==="all"||f==="open"&&!t.done||f==="done"&&t.done||f==="today"&&t.due===today()&&!t.done||f==="overdue"&&!t.done&&t.due<today()||f==="scheduled"&&!!t.scheduleKey);ts.sort((a,b)=>s==="new"?b.created-a.created:s==="priority"?({High:0,Medium:1,Low:2}[a.priority]-({High:0,Medium:1,Low:2}[b.priority])):(a.due||"9999").localeCompare(b.due||"9999"));$("#taskList").innerHTML=ts.map(taskHtml).join()||'<div class="empty">No tasks in this view.</div>';
+let y=monthDate.getFullYear(),m=monthDate.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();$("#month").textContent=monthDate.toLocaleDateString(undefined,{month:"long",year:"numeric"});let cal=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<div class="dayname">${x}</div>`).join();for(let i=0;i<first;i++)cal+="<div></div>";for(let d=1;d<=n;d++){let ds=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,has=db.events.some(x=>x.date===ds)||db.reminders.some(x=>x.date===ds&&!x.done);cal+=`<button class="day ${ds===today()?"today":""} ${ds===selected?"sel":""}" data-day="${ds}">${d}${has?'<i class="dot"></i>':""}</button>`}$("#cal").innerHTML=cal;$("#dayTitle").textContent=fmt(selected);let de=db.events.filter(x=>x.date===selected),dt=db.tasks.filter(x=>x.due===selected&&!x.done&&x.scheduleKey),dr=db.reminders.filter(x=>x.date===selected&&!x.done);$("#dayList").innerHTML=[...de.map(eventHtml),...dt.map(t=>`<div class="item"><div class="body"><b>${esc(t.time||"")} ${esc(t.title)}</b><div class="meta">Scheduled task · ${esc(db.projects.find(p=>p.id===t.project)?.name||"")}</div></div><button class="btn" data-edit="task:${t.id}">⋯</button></div>`),...dr.map(x=>`<div class="item"><div class="body"><b>${esc(x.title)}</b><div class="meta">Reminder · ${x.time||""}</div></div><button class="btn" data-edit="reminder:${x.id}">⋯</button></div>`)].join()||'<div class="empty">No plans for this day.</div>';
+let pq=$("#projectQ").value.toLowerCase(),pf=$("#projectF").value,ps=db.projects.filter(x=>x.name.toLowerCase().includes(pq)&&(pf==="all"||x.status===pf));$("#projectList").innerHTML=ps.map(x=>`<div class="card"><div class="row"><b>${esc(x.name)}</b><button class="btn" data-edit="project:${x.id}">⋯</button></div><p class="muted">${esc(x.description||"No description")}</p><div class="progress"><i style="width:${x.progress}%"></i></div><div class="row muted"><span>${x.progress}%</span><span>${esc(x.status)}</span></div>${x.target?`<div class="meta">Target ${fmt(x.target)}</div>`:""}</div>`).join()||'<div class="empty">No projects found.</div>';
+$("#reminderList").innerHTML=db.reminders.map(x=>`<div class="item"><input type="checkbox" class="check" data-rem="${x.id}" ${x.done?"checked":""}><div class="body"><b style="${x.done?"text-decoration:line-through":""}">${esc(x.title)}</b><div class="meta">${fmt(x.date)} ${x.time||""} ${esc(x.details||"")}</div></div><button class="btn" data-edit="reminder:${x.id}">⋯</button></div>`).join()||'<div class="empty">No reminders yet.</div>';
+if(db.routineDate!==today()){db.routineDate=today();db.routine.forEach(x=>x.done=false)}let rd=db.routine.filter(x=>x.done).length,rp=db.routine.length?Math.round(rd/db.routine.length*100):0;$("#routineDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});$("#routinePct").textContent=rp+"% complete";$("#routineBar").style.width=rp+"%";$("#routineList").innerHTML=db.routine.map(x=>`<div class="item"><input type="checkbox" class="check" data-routine="${x.id}" ${x.done?"checked":""}><div class="body">${esc(x.title)}</div><button class="btn" data-rdel="${x.id}">×</button></div>`).join()||'<div class="empty">Add routine items.</div>';
+let nq=$("#noteQ").value.toLowerCase(),ns=db.notes.filter(x=>(x.title+" "+x.content+" "+x.tag).toLowerCase().includes(nq));$("#noteList").innerHTML=ns.map(x=>`<div class="card"><div class="row"><b>${esc(x.title)}</b><button class="btn" data-edit="note:${x.id}">⋯</button></div><span class="pill">${esc(x.tag||"Note")}</span><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.content||"")}</p><div class="meta">${new Date(x.created).toLocaleDateString()}</div></div>`).join()||'<div class="empty">No notes saved yet.</div>';
+$("#goalList").innerHTML=db.goals.map(x=>`<div class="card"><div class="row"><b>${esc(x.title)}</b><button class="btn" data-edit="goal:${x.id}">⋯</button></div><p class="muted">${esc(x.details||"Keep moving forward.")}</p><div class="progress"><i style="width:${x.progress}%"></i></div><div class="row muted"><b>${x.progress}%</b><span>${x.target?fmt(x.target):"No target date"}</span></div><div class="toolbar"><button class="btn" data-gminus="${x.id}">−5%</button><button class="btn" data-gplus="${x.id}">+5%</button></div></div>`).join()||'<div class="empty">Add a goal to track your progress.</div>';
+$("#profile").value=db.profile.name||"Samuel";
+}
+$$("[data-add]").forEach(b=>b.onclick=()=>modal(b.dataset.add));$("#addTop").onclick=()=>modal(({dashboard:"task",tasks:"task",calendar:"event",projects:"project",reminders:"reminder",routine:"task",notes:"note",goals:"goal"})[view]||"task");
+$("#prev").onclick=()=>{monthDate.setMonth(monthDate.getMonth()-1);render()};$("#next").onclick=()=>{monthDate.setMonth(monthDate.getMonth()+1);render()};
+document.addEventListener("click",e=>{let x=e.target.closest("[data-edit]");if(x){let [t,id]=x.dataset.edit.split(":");modal(t,id)}let d=e.target.closest("[data-day]");if(d){selected=d.dataset.day;render()}for(let [attr,delta] of [["data-gplus",5],["data-gminus",-5]]){let b=e.target.closest("["+attr+"]");if(b){let g=db.goals.find(x=>x.id===b.getAttribute(attr));g.progress=Math.max(0,Math.min(100,g.progress+delta));save()}}let r=e.target.closest("[data-rdel]");if(r){db.routine=db.routine.filter(x=>x.id!==r.dataset.rdel);save()}});
+document.addEventListener("change",e=>{for(let [attr,key] of [["data-task","tasks"],["data-rem","reminders"],["data-routine","routine"]])if(e.target.hasAttribute(attr)){let x=db[key].find(z=>z.id===e.target.getAttribute(attr));x.done=e.target.checked;save()}});
+["taskQ","taskF","taskS","projectQ","projectF","noteQ"].forEach(id=>$("#"+id).addEventListener("input",render));
+$("#routineAdd").onclick=()=>{let t=$("#routineNew").value.trim();if(t){db.routine.push({id:uid(),title:t,done:false});$("#routineNew").value="";save()}};
+$("#resetRoutine").onclick=()=>{if(confirm("Reset the routine checklist for today?")){db.routine.forEach(x=>x.done=false);db.routineDate=today();save()}};
+
+// Samuel's integrated weekly workspace seed. Creates usable Tasks, Projects,
+// Calendar entries, Reminders and a daily checklist without overwriting user data.
+function localISO(d){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
+function dateOffset(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return localISO(d)}
+function getProject(name,description){
+  let p=db.projects.find(x=>x.name===name);
+  if(!p){p={id:uid(),name,status:"Active",target:"",progress:0,description,created:Date.now()};db.projects.push(p)}
+  return p.id;
+}
+let scheduleOffset=0;
+function scheduleInstructions(title, fallback){
+  const guide = SCHEDULE_TASK_GUIDES[title];
+  return guide || (fallback || "• Review the task objective.\\n• Complete the required steps.\\n• Check your work and record the outcome.");
+}
+const SCHEDULE_TASK_GUIDES = {"Wake up, pray and freshen up": "• Get out of bed at 5:30 AM.\n• Pray and spend a few quiet minutes reflecting.\n• Make your bed, wash your face and freshen up.\n• Check the day's priorities.", "Exercise": "• Complete 30 minutes of suitable exercise.\n• Warm up first and cool down afterwards.\n• Drink water.", "Bath and personal preparation": "• Take your bath.\n• Brush your teeth and get dressed.\n• Prepare yourself for the day's work.", "Breakfast and morning preparation": "• Eat breakfast.\n• Check the day's schedule.\n• Prepare anything needed for the morning SentinelX posts.", "Publish SentinelX morning posts to all five game channels": "• Prepare a useful morning update.\n• Publish to DLS, eFootball, FC Mobile, Free Fire and Call of Duty channels.\n• Check that each post was sent to the correct channel.\n• Respond to urgent messages.", "House chores": "• Start chores at 7:30 AM.\n• Complete at least 30 minutes of household work.\n• Finish the agreed chores before returning to your workspace.", "Prepare workspace and plan the day": "• Tidy your work area.\n• Open the tools and materials needed today.\n• Review today's tasks and deadlines.\n• Choose the most important task to finish first.", "Cybersecurity learning and practical exercises": "• Study one beginner cybersecurity topic.\n• Write down key terms and explanations.\n• Follow a practical exercise or lab appropriate to your level.\n• Record what you learned and what to practise next.", "Produce The Tech Serial daily video": "• Choose or confirm today's technology topic.\n• Research and verify the key facts.\n• Use ChatGPT to develop the script and structure.\n• Use NotebookLM as part of the research/content workflow.\n• Prepare narration and visuals/editing plan.\n• Review accuracy, export and publish one video.", "Produce, review and publish Facts by X daily video": "• Select today's fact or curiosity topic.\n• Prepare the script and narration plan.\n• Provide Claude with the production brief and supplied voice-over audio.\n• Have visuals follow the narration; do not use recurring animated characters.\n• Review the finished video, check captions/audio and publish one video.", "Produce, review and publish Jack D. Films daily video": "• Choose an educational or curiosity-based topic.\n• Create an original script and visual direction inspired by the format, not copied footage or assets.\n• Give Claude the complete production brief.\n• Review animation, narration, pacing and factual accuracy.\n• Publish one finished video.", "Lunch and rest": "• Eat lunch.\n• Take a short break away from work.\n• Drink water and return on time.", "Publish SentinelX afternoon posts to all five game channels": "• Prepare the afternoon update, tournament information or community engagement post.\n• Publish to DLS, eFootball, FC Mobile, Free Fire and Call of Duty channels.\n• Check each channel and respond to important questions.", "SentinelX daily operations and day's main focus": "• Check website registrations, payments and player details.\n• Review WhatsApp groups/channels and respond to players.\n• Check tournament progress, fixtures, match reports and disputes.\n• Update records, results, leaderboards or prize status as needed.\n• Complete the day's specific SentinelX focus task.", "Edit and publish SentinelX daily video in CapCut": "• Select a relevant SentinelX gaming moment or topic.\n• Import clips, arrange the sequence and trim unnecessary parts.\n• Add captions, sound and branding where appropriate.\n• Keep the design consistent with SentinelX branding.\n• Watch the full export, correct errors and publish one video.", "Instagram browsing, trends and engagement": "• Watch relevant creator, gaming, technology and business content.\n• Save useful ideas and trends.\n• Engage thoughtfully with relevant posts/accounts.\n• Avoid endless scrolling; stop when the time block ends.", "Play and practise Dream League Soccer": "• Play DLS for the planned session.\n• Practise gameplay skills and formations.\n• Review areas where you need improvement.\n• Keep the session within the allotted time.", "British English practice": "• Practise pronunciation and speaking aloud.\n• Learn a few useful words or expressions.\n• Read or listen to a short British English example.\n• Use the new words in your own sentences.", "Reading, coding or personal development": "• Spend the session reading a useful book/article or practising coding.\n• Take short notes on important lessons.\n• Complete one small exercise or learning milestone.", "Dinner and family time": "• Have dinner.\n• Spend time with family.\n• Take a proper break from work.", "SentinelX follow-ups and community management": "• Reply to pending player messages and questions.\n• Follow up with tournament prospects and registrations.\n• Welcome or assist community members.\n• Escalate disputes or payment issues that need attention.\n• Record any task that must continue tomorrow.", "Publish SentinelX night posts to all five game channels": "• Prepare the night update, reminders or match/tournament highlights.\n• Publish to DLS, eFootball, FC Mobile, Free Fire and Call of Duty channels.\n• Check all five channels and respond to urgent issues.", "Review the day and plan tomorrow": "• Mark completed tasks.\n• Move unfinished tasks to an appropriate date.\n• Write down important progress and problems.\n• Identify tomorrow's top three priorities.", "Prayer and prepare for bed": "• Pray and reflect on the day.\n• Put away devices and prepare for sleep.\n• Aim to be in bed by 9:30 PM.", "Sleep": "• Stop work and go to bed.\n• Aim for a consistent 9:30 PM bedtime.", "Prepare and travel to church": "• Get dressed and gather anything needed.\n• Allow enough time for the journey.\n• Aim to arrive before the service begins.", "Morning church service": "• Attend the Sunday morning church service from 8:00 AM to 1:00 PM.\n• Participate respectfully and take note of important lessons.", "Evening church service": "• Attend the Sunday evening church service from 5:00 PM to 7:30 PM.", "Weekly review and planning": "• Review progress across SentinelX and all three creator channels.\n• Check completed and unfinished tasks.\n• Review tournament plans, registrations and finances.\n• Set the next week's priorities and content topics.", "Light content reviews and unfinished tasks": "• Review any videos that need approval or publishing.\n• Complete only urgent unfinished work.\n• Prepare materials for Monday without overloading Sunday.", "Return, dinner and SentinelX night post": "• Return from church and have dinner.\n• Publish the SentinelX night update to all five game channels.\n• Check urgent messages, then wind down.", "Prepare and travel to evening church": "• Get ready for the evening service.\n• Leave with enough travel time to arrive before 5:00 PM.", "Prepare for morning church": "• Get dressed and prepare anything needed.\n• Leave enough time for travel to the 8:00 AM service.", "Prepare for evening church": "• Get ready and allow time to travel before the 5:00 PM service.", "SentinelX tournament planning, finances and business strategy": "• Review upcoming tournaments and available slots.\n• Decide tournament format, rules, entry fees and prize structure.\n• Check registrations, expected income, expenses and prize obligations.\n• Set deadlines and assign/record next actions.\n• Update the tournament plan and financial records.", "SentinelX graphics, flyers, hero cards and creative work": "• Identify the graphics needed for current tournaments.\n• Create or update flyers, vertical website hero cards and matchday/winner graphics.\n• Use the approved SentinelX logo and mascot without changing their appearance.\n• Keep the visual style dark/navy with silver/white and controlled blue; purple as an accent.\n• Check text, dates, prizes and dimensions before publishing.", "SentinelX community management and player recruitment": "• Review all five gaming communities.\n• Welcome new members and answer questions.\n• Find suitable players in relevant gaming groups.\n• Send respectful invitations and follow up with interested players.\n• Update recruitment and registration records.", "SentinelX website development and technical improvements": "• Check the website for errors and user-reported issues.\n• Review registrations, payments, player profiles, wallets and tournament pages.\n• Choose one improvement and implement/test it.\n• Verify the mobile layout and key user journeys.\n• Record bugs and follow-up work.", "SentinelX marketing, promotions and partnerships": "• Prepare promotional content for active tournaments and communities.\n• Publish across relevant social channels.\n• Contact potential gaming communities and partners.\n• Follow up on previous outreach.\n• Review engagement and record what worked.", "SentinelX tournament execution, fixtures, results and prizes": "• Confirm player availability and registrations.\n• Publish fixtures and match instructions.\n• Monitor matches, evidence and disputes.\n• Verify results before updating standings.\n• Confirm winners and process prizes according to the rules.\n• Save records for future announcements.", "Weekly review of SentinelX, video channels, finances and next week's plans": "• Review SentinelX community growth, tournaments, website and finances.\n• Review output and performance of all four daily video channels.\n• List unfinished work and decide what carries forward.\n• Plan next week's tournament activities and video topics.\n• Set realistic priorities for the coming week."};
+function addScheduleTask(day,title,time,project,description){
+  const key="weekly-v2-task-"+dateOffset(scheduleOffset)+"-"+time+"-"+title;
+  if(!db.tasks.some(x=>x.scheduleKey===key)){
+    db.tasks.push({id:uid(),title,due:dateOffset(scheduleOffset),time,priority:"Medium",project,description:scheduleInstructions(title,description),done:false,created:Date.now(),scheduleKey:key});
+  }
+}
+function addScheduleEvent(day,title,time,details){
+  const key="weekly-v2-event-"+dateOffset(scheduleOffset)+"-"+time+"-"+title;
+  if(!db.events.some(x=>x.scheduleKey===key)){
+    db.events.push({id:uid(),title,date:dateOffset(scheduleOffset),time,details,created:Date.now(),scheduleKey:key});
+  }
+}
+function addScheduleReminder(day,title,time,details){
+  const key="weekly-v2-reminder-"+dateOffset(scheduleOffset)+"-"+time+"-"+title;
+  if(!db.reminders.some(x=>x.scheduleKey===key)){
+    db.reminders.push({id:uid(),title,date:dateOffset(scheduleOffset),time,details,done:false,created:Date.now(),scheduleKey:key});
+  }
+}
+function seedIntegratedWorkspace(){
+  const projects={
+    sx:getProject("SentinelX Esports","Daily operations, tournaments, community growth, marketing, website and daily CapCut video."),
+    tech:getProject("The Tech Serial","Daily technology research, scripting, NotebookLM workflow, review and publishing."),
+    facts:getProject("Facts by X","Daily fact-based video production using the supplied voice-over and Claude workflow."),
+    jack:getProject("Jack D. Films","Daily original 3D animated educational and curiosity video production."),
+    cyber:getProject("Cybersecurity Learning","Beginner cybersecurity study, practical exercises and revision."),
+    personal:getProject("Personal Development","British English, reading, coding, exercise and personal growth."),
+    life:getProject("Personal Routine","Prayer, meals, house chores, DLS, Instagram, rest and daily planning."),
+    church:getProject("Church Commitments","Wednesday, Friday and Sunday church services.")
+  };
+  const daily=[
+    ["Wake up, pray and freshen up","05:30",projects.life],
+    ["Exercise","05:45",projects.personal],
+    ["Bath and personal preparation","06:15",projects.life],
+    ["Breakfast and morning preparation","06:45",projects.life],
+    ["Publish SentinelX morning posts to all five game channels","07:15",projects.sx],
+    ["House chores","07:30",projects.life],
+    ["Prepare workspace and plan the day","08:15",projects.life],
+    ["Cybersecurity learning and practical exercises","08:30",projects.cyber],
+    ["Produce The Tech Serial daily video","09:30",projects.tech],
+    ["Produce, review and publish Facts by X daily video","10:30",projects.facts],
+    ["Produce, review and publish Jack D. Films daily video","11:15",projects.jack],
+    ["Lunch and rest","12:00",projects.life],
+    ["Publish SentinelX afternoon posts to all five game channels","12:30",projects.sx],
+    ["SentinelX daily operations and day's main focus","13:00",projects.sx],
+    ["Edit and publish SentinelX daily video in CapCut","14:30",projects.sx],
+    ["Instagram browsing, trends and engagement","15:30",projects.life],
+    ["Play and practise Dream League Soccer","16:00",projects.life],
+    ["British English practice","16:45",projects.personal],
+    ["Reading, coding or personal development","17:15",projects.personal],
+    ["Dinner and family time","18:00",projects.life],
+    ["SentinelX follow-ups and community management","18:45",projects.sx],
+    ["Publish SentinelX night posts to all five game channels","20:00",projects.sx],
+    ["Review the day and plan tomorrow","20:15",projects.life],
+    ["Prayer and prepare for bed","20:45",projects.life],
+    ["Sleep","21:30",projects.life]
+  ];
+  const focus={
+    0:["SentinelX tournament planning, finances and business strategy","13:00"],
+    1:["SentinelX graphics, flyers, hero cards and creative work","13:00"],
+    2:["SentinelX community management and player recruitment","13:00"],
+    3:["SentinelX website development and technical improvements","13:00"],
+    4:["SentinelX marketing, promotions and partnerships","13:00"],
+    5:["SentinelX tournament execution, fixtures, results and prizes","13:00"],
+    6:["Weekly review of SentinelX, video channels, finances and next week's plans","14:00"]
+  };
+  for(let offset=0;offset<7;offset++){
+    scheduleOffset=offset;
+    const day=(new Date(dateOffset(offset)+"T12:00:00").getDay()+6)%7; // Monday=0 ... Sunday=6
+    if(day===6){
+      const sunday=[
+        ["Wake up, pray and freshen up","05:30",projects.life],
+        ["Get ready and breakfast","06:00",projects.life],
+        ["Publish SentinelX morning posts to all five game channels","06:30",projects.sx],
+        ["Prepare and travel to church","07:00",projects.church],
+        ["Morning church service","08:00",projects.church],
+        ["Lunch and rest","13:00",projects.life],
+        ["Weekly review and planning","14:00",projects.life],
+        ["Light content reviews and unfinished tasks","15:00",projects.sx],
+        ["Prepare and travel to evening church","16:00",projects.church],
+        ["Evening church service","17:00",projects.church],
+        ["Return, dinner and SentinelX night post","19:30",projects.sx],
+        ["Relax and prepare for Monday","20:15",projects.life],
+        ["Sleep","21:30",projects.life]
+      ];
+      sunday.forEach(([t,tm,p])=>addScheduleTask(day,t,tm,p,"Sunday weekly schedule."));
+      addScheduleEvent(day,"Morning church service","08:00","Church commitment: 8:00 AM–1:00 PM.");
+      addScheduleEvent(day,"Evening church service","17:00","Church commitment: 5:00 PM–7:30 PM.");
+      addScheduleReminder(day,"Prepare for morning church","07:00","Leave enough time for preparation and travel.");
+      addScheduleReminder(day,"Prepare for evening church","16:00","Get ready for the 5:00 PM service.");
+      addScheduleReminder(day,"SentinelX night publishing","19:45","Publish the night update to all five game channels after church.");
+    } else {
+      daily.forEach(([t,tm,p])=>{
+        // On church evenings, replace the late-afternoon/evening personal blocks.
+        if((day===2||day===4) && ["17:15","18:00","18:45"].includes(tm))return;
+        addScheduleTask(day,t,tm,p,"Recurring daily commitment.");
+      });
+      addScheduleTask(day,focus[day][0],focus[day][1],projects.sx,"Main SentinelX focus for this weekday.");
+      if(day===2||day===4){
+        addScheduleTask(day,"Prepare and travel to church","16:30",projects.church,"Allow time to get ready and travel.");
+        addScheduleTask(day,"Church service","17:00",projects.church,"Church commitment: 5:00 PM–7:30 PM.");
+        addScheduleTask(day,"Return, dinner and SentinelX night post","19:30",projects.sx,"Publish night updates after church.");
+        addScheduleEvent(day,"Church service","17:00","Church commitment: 5:00 PM–7:30 PM.");
+        addScheduleReminder(day,"Prepare for church","16:30","Church starts at 5:00 PM.");
+        addScheduleReminder(day,"SentinelX night publishing","19:45","Publish to all five game channels after church.");
+      } else {
+        addScheduleReminder(day,"SentinelX night publishing","20:00","Publish to all five game channels.");
+      }
+      addScheduleReminder(day,"SentinelX morning publishing","07:15","Publish morning updates to DLS, eFootball, FC Mobile, Free Fire and COD channels.");
+      addScheduleReminder(day,"House chores","07:30","Start morning house chores; allow at least 30 minutes.");
+      addScheduleReminder(day,"SentinelX afternoon publishing","12:30","Publish afternoon updates to all five game channels.");
+      addScheduleReminder(day,"DLS and Instagram time","15:30","Protect time for Instagram and Dream League Soccer.");
+    }
+  }
+  // Make daily checklist reflect actual commitments; check-off state resets each day.
+  if(!db.routine.some(x=>x.scheduleRoutine)){
+    db.routine=[
+      "Morning prayer and exercise","House chores","Cybersecurity study","The Tech Serial video",
+      "Facts by X video","Jack D. Films video","SentinelX Esports video","SentinelX morning, afternoon and night posts",
+      "SentinelX operations","Play DLS","Watch Instagram","British English practice","Reading or coding","Review and plan tomorrow"
+    ].map(title=>({id:uid(),title,done:false,scheduleRoutine:true}));
+  }
+  db.tasks.filter(t=>t.scheduleKey).forEach(t=>{t.description=scheduleInstructions(t.title,t.description)});
+  db.workspaceSeedVersion=3;
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
+}
+seedIntegratedWorkspace();
+
+const notifyStatus=$("#notifyStatus");
+function setNotifyStatus(message){if(notifyStatus)notifyStatus.textContent=message}
+function checkDueReminders(){
+  if(!("Notification" in window)||Notification.permission!=="granted")return;
+  let fired={};
+  try{fired=JSON.parse(localStorage.getItem(STORAGE_KEY+"_fired")||"{}")}catch(e){}
+  const now=Date.now();let changed=false;
+  db.reminders.filter(r=>!r.done).forEach(r=>{
+    if(!r.date||!r.time)return;
+    const key=r.id+"_"+r.date+"_"+r.time;
+    const when=new Date(r.date+"T"+r.time+":00").getTime();
+    if(Number.isFinite(when)&&now>=when&&now-when<24*60*60*1000&&!fired[key]){
+      try{
+        const n=new Notification("Reminder: "+r.title,{body:r.details||"It's time for this reminder.",tag:key});
+        n.onclick=()=>{window.focus();go("reminders");n.close()};
+        fired[key]=now;changed=true;
+      }catch(e){}
+    }
+  });
+  if(changed){try{localStorage.setItem(STORAGE_KEY+"_fired",JSON.stringify(fired))}catch(e){}}
+}
+async function initNotifications(){
+  if(!("Notification" in window)){setNotifyStatus("This browser does not support notifications.");return}
+  setNotifyStatus(Notification.permission==="granted"?"Notifications are enabled. Reminders are checked while this app is open.":"Enable notifications to receive reminders while this app is open.");
+  checkDueReminders();
+  setInterval(checkDueReminders,15000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDueReminders()});
+}
+$("#notify").onclick=async()=>{
+  if(!("Notification" in window)){say("Notifications are not supported in this browser");return}
+  const permission=await Notification.requestPermission();
+  if(permission==="granted"){setNotifyStatus("Notifications are enabled. Reminders are checked while this app is open.");checkDueReminders();say("Notifications enabled")}
+  else{setNotifyStatus("Notification permission was not granted.");say("Permission not granted")}
+};
+$("#testNotify").onclick=()=>{
+  if(!("Notification" in window)){say("Notifications are not supported");return}
+  if(Notification.permission!=="granted"){say("Enable notifications first");return}
+  try{new Notification("Command Centre test",{body:"Your browser notifications are working on this device."});say("Test notification displayed")}
+  catch(e){say("Could not display the test notification")}
+};
+$("#saveProfile").onclick=()=>{db.profile.name=$("#profile").value.trim()||"Samuel";save();say("Profile saved")};
+$("#export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.href=u;a.download="samuel-command-centre-backup.json";a.click();URL.revokeObjectURL(u)};
+$("#import").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!["tasks","events","projects","reminders","notes","goals","routine"].every(k=>Array.isArray(x[k])))throw 0;if(confirm("Replace current workspace with this backup?")){db={...fresh(),...x};save();say("Backup restored")}}catch(err){alert("Invalid backup file")}e.target.value=""};
+$("#clear").onclick=()=>{if(confirm("Permanently delete all workspace data saved in this browser?")){db=fresh();save();say("Workspace cleared")}};
+$("#dateLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).toUpperCase();initNotifications();render();go("dashboard");
+</script></body></html>
