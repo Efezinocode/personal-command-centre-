@@ -1,0 +1,9 @@
+node_modules/
+.vercel/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+personal-command-centre-backup.json
