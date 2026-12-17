@@ -1,0 +1,9 @@
+{
+  "name": "Samuel's Personal Command Centre",
+  "short_name": "Command Centre",
+  "start_url": "/?view=dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827"
+}
