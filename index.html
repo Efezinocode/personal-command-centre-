@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>Samuel's Command Centre</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Samuel's Command Centre</title>
 <style>
 :root{--bg:#0b1220;--p:#121d2e;--p2:#1a2a40;--line:#2a3b53;--txt:#edf3fb;--muted:#9aabc1;--blue:#4b91e8;--green:#45c69a;--red:#ed8188}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,sans-serif}.app{max-width:1100px;margin:auto;min-height:100vh;display:grid;grid-template-columns:230px 1fr}.side{background:#0e1929;border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh}.brand{padding:8px 10px 25px;font-weight:800;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-weight:400;letter-spacing:0}.nav{width:100%;display:block;text-align:left;padding:11px 13px;margin:3px 0;border:0;border-radius:11px;background:none;color:#afc0d5}.nav.active,.nav:hover{background:#1c304b;color:white}.navlabel{color:#71839b;font-size:10px;letter-spacing:1.4px;padding:15px 12px 5px}main{padding:25px clamp(14px,4vw,38px) 95px;min-width:0}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.top{margin-bottom:25px}.muted,.meta{color:var(--muted)}.muted{font-size:12px}h1{font-size:29px;margin:2px 0}h2{font-size:20px;margin:0}h3{margin:0 0 10px}.btn{border:1px solid var(--line);background:var(--p2);color:var(--txt);padding:10px 13px;border-radius:11px;font-weight:650}.primary{background:#347bd0;border-color:#347bd0;color:white}.danger{color:#ff9da2}.view{display:none}.view.active{display:block}.grid{display:grid;gap:13px}.stats{grid-template-columns:repeat(4,1fr);margin-bottom:15px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--p);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.statnum{font-size:28px;font-weight:800;margin:5px 0}.list{display:grid;gap:9px;margin-top:13px}.item{display:flex;align-items:flex-start;gap:10px;background:var(--p2);border:1px solid #263950;padding:12px;border-radius:12px}.body{flex:1;min-width:0}.itemtitle{font-weight:650;overflow-wrap:anywhere}.meta{font-size:11px;margin-top:4px}.check{accent-color:var(--green);width:19px;height:19px}.pill{font-size:10px;padding:3px 8px;border-radius:20px;background:#2c4564}.high{background:#542d39;color:#ffc0c4}.medium{background:#50412b;color:#ffdc9e}.low{background:#21483d;color:#a5f0d3}.empty{padding:25px;text-align:center;border:1px dashed #3a4d65;border-radius:13px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.field{background:#0c1727;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--txt);min-width:0;width:100%}.toolbar .field{width:auto;flex:1}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formrow{margin-bottom:10px}.formrow label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.span{grid-column:1/-1}textarea{resize:vertical}.progress{height:8px;background:#2b3c52;border-radius:20px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--blue)}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick button{padding:15px 5px;border:1px solid var(--line);border-radius:12px;background:var(--p2);color:var(--txt)}.quick b{display:block;font-size:19px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{padding:10px 2px;border:1px solid transparent;border-radius:8px;background:var(--p2);color:var(--txt);min-height:43px}.day.today{border-color:var(--blue)}.day.sel{background:#244b78}.dayname{text-align:center;color:var(--muted);font-size:11px;padding:7px 0}.dot{display:block;width:5px;height:5px;border-radius:50%;background:var(--green);margin:4px auto 0}.mobile{display:none}.modalback{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:flex-end;justify-content:center;padding:12px}.modalback.show{display:flex}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--p);border:1px solid var(--line);border-radius:20px;padding:18px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.toast{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#294361;padding:11px 16px;border-radius:12px;z-index:20}
 @media(max-width:760px){.app{display:block}.side{display:none}main{padding:18px 13px 100px}.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0e1929;border-top:1px solid var(--line);z-index:5;justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom));overflow:auto}.mobile button{background:none;border:0;color:#9badc2;font-size:10px;min-width:50px}.mobile button span{display:block;font-size:18px}.mobile button.active{color:#70b1ff}.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.formgrid{grid-template-columns:1fr}.span{grid-column:auto}}
@@ -11,11 +11,11 @@
 <section class="view" id="v-tasks"><div class="row"><div><h2>Tasks</h2><p class="muted">Capture actions, set deadlines and track completion.</p></div><button class="btn primary" data-add="task">＋ New task</button></div><div class="toolbar"><input class="field" id="taskQ" placeholder="Search tasks"><select class="field" id="taskF"><option value="all">All tasks</option><option value="open">Not completed</option><option value="done">Completed</option><option value="today">Due today</option><option value="overdue">Overdue</option><option value="scheduled">Weekly schedule</option></select><select class="field" id="taskS"><option value="date">Due date</option><option value="priority">Priority</option><option value="new">Recently added</option></select></div><div id="taskList" class="list"></div></section>
 <section class="view" id="v-calendar"><div class="row"><div><h2>Calendar</h2><p class="muted">Events and plans by date.</p></div><button class="btn primary" data-add="event">＋ Add event</button></div><div class="card" style="margin-top:14px"><div class="row" style="margin-bottom:12px"><button class="btn" id="prev">‹</button><b id="month"></b><button class="btn" id="next">›</button></div><div class="calendar" id="cal"></div></div><h3 id="dayTitle" style="margin-top:20px">Selected day</h3><div id="dayList" class="list"></div></section>
 <section class="view" id="v-projects"><div class="row"><div><h2>Projects</h2><p class="muted">Organise your bigger responsibilities and ideas.</p></div><button class="btn primary" data-add="project">＋ New project</button></div><div class="toolbar"><input class="field" id="projectQ" placeholder="Search projects"><select class="field" id="projectF"><option value="all">All projects</option><option>Active</option><option>On hold</option><option>Completed</option></select></div><div id="projectList" class="grid two"></div></section>
-<section class="view" id="v-reminders"><div class="row"><div><h2>Reminders</h2><p class="muted">Follow-ups and important things not to forget.</p></div><button class="btn primary" data-add="reminder">＋ New reminder</button></div><div class="card" style="margin:14px 0"><b>Reminder notifications</b><p class="muted" id="notifyStatus">Checking notification support…</p><div class="toolbar"><button class="btn primary" id="notify">Set up notifications</button><button class="btn" id="testNotify">Send test</button></div><p class="muted">On this device: reminders can alert while this page is open. Background alerts while the site is closed need the hosted push service configured in the included server files.</p></div><div id="reminderList" class="list"></div></section>
+<section class="view" id="v-reminders"><div class="row"><div><h2>Reminders</h2><p class="muted">Follow-ups and important things not to forget.</p></div><button class="btn primary" data-add="reminder">＋ New reminder</button></div><div class="card" style="margin:14px 0"><b>Reminder notifications</b><p class="muted" id="notifyStatus">Checking notification support…</p><div class="toolbar"><button class="btn primary" id="notify">Set up notifications</button><button class="btn" id="testNotify">Send test</button></div><p class="muted">Background notifications can arrive after you close this app once the server connection is configured. Android battery settings and network availability may still affect delivery.</p></div><div id="reminderList" class="list"></div></section>
 <section class="view" id="v-routine"><div class="row"><div><h2>Daily routine</h2><p class="muted">Your daily checklist. Your dated timetable is also available in Tasks and Calendar, grouped under Projects.</p></div><button class="btn" id="resetRoutine">Reset today</button></div><div class="card" style="margin-top:14px"><div class="row"><b id="routineDate"></b><span class="pill" id="routinePct">0%</span></div><div class="progress"><i id="routineBar" style="width:0%"></i></div><div id="routineList" class="list"></div><div class="toolbar"><input class="field" id="routineNew" placeholder="Add routine item"><button class="btn primary" id="routineAdd">Add</button></div></div></section>
 <section class="view" id="v-notes"><div class="row"><div><h2>Notes & ideas</h2><p class="muted">Save thoughts, plans, links and ideas.</p></div><button class="btn primary" data-add="note">＋ New note</button></div><div class="toolbar"><input class="field" id="noteQ" placeholder="Search notes"></div><div id="noteList" class="grid two"></div></section>
 <section class="view" id="v-goals"><div class="row"><div><h2>Goals & progress</h2><p class="muted">Make long-term targets visible and measurable.</p></div><button class="btn primary" data-add="goal">＋ New goal</button></div><div id="goalList" class="grid two" style="margin-top:14px"></div></section>
-<section class="view" id="v-settings"><h2>Settings & backup</h2><p class="muted">Manage your profile and protect your information.</p><div class="card" style="margin-top:14px"><h3>Profile</h3><div class="formrow"><label class="muted">Display name</label><input class="field" id="profile"></div><button class="btn primary" id="saveProfile">Save profile</button></div><div class="card" style="margin-top:14px"><h3>Backup</h3><p class="muted">Export all your tasks, calendar items, projects, reminders, routine, notes and goals to a JSON file. Import a backup to restore it.</p><div class="toolbar"><button class="btn primary" id="export">Export backup</button><label class="btn" for="import" style="padding:10px">Import backup</label><input id="import" type="file" accept="application/json" hidden></div></div><div class="card" style="margin-top:14px"><h3>Storage & privacy</h3><p class="muted">Data is saved in this browser on this device only. It does not automatically sync to other devices. Export backups regularly.</p><button class="btn danger" id="clear">Delete all workspace data</button></div><div class="card" style="margin-top:14px"><h3>Notification setup</h3><p class="muted">Allow notifications in Chrome and keep this app hosted over HTTPS. For alerts while the app is closed, deploy the included push server and connect it to this app. Browser and Android battery settings can still affect delivery.</p></div></section>
+<section class="view" id="v-settings"><h2>Settings & backup</h2><p class="muted">Manage your profile and protect your information.</p><div class="card" style="margin-top:14px"><h3>Profile</h3><div class="formrow"><label class="muted">Display name</label><input class="field" id="profile"></div><button class="btn primary" id="saveProfile">Save profile</button></div><div class="card" style="margin-top:14px"><h3>Backup</h3><p class="muted">Export all your tasks, calendar items, projects, reminders, routine, notes and goals to a JSON file. Import a backup to restore it.</p><div class="toolbar"><button class="btn primary" id="export">Export backup</button><label class="btn" for="import" style="padding:10px">Import backup</label><input id="import" type="file" accept="application/json" hidden></div></div><div class="card" style="margin-top:14px"><h3>Storage & privacy</h3><p class="muted">Data is saved in this browser on this device only. It does not automatically sync to other devices. Export backups regularly.</p><button class="btn danger" id="clear">Delete all workspace data</button></div><div class="card" style="margin-top:14px"><h3>Background notifications</h3><p class="muted">Paste the workspace notification access token from Vercel. It protects the server endpoints and is saved only in this browser, not in your workspace backup.</p><div class="formrow"><label>Workspace notification access token</label><input class="field" id="pushAccessToken" type="password" autocomplete="off" placeholder="Paste the Vercel PUSH_OWNER_TOKEN value"></div><button class="btn primary" id="savePushToken">Save access token</button><p class="muted" style="margin-top:10px">After saving, open Reminders and tap Set up notifications. Never share this token publicly.</p></div></section>
 </main></div><nav class="mobile"><button class="active" data-view="dashboard"><span>⌂</span>Home</button><button data-view="tasks"><span>☑</span>Tasks</button><button data-view="calendar"><span>▦</span>Calendar</button><button data-view="projects"><span>▣</span>Projects</button><button data-view="more"><span>•••</span>More</button></nav>
 <div class="modalback" id="back"><div class="modal"><div class="row"><h2 id="modalTitle">New item</h2><button class="btn" id="close">×</button></div><form id="form"><div id="fields"></div><div class="modalactions"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn primary">Save</button></div></form></div></div><div class="toast" id="toast"></div>
 <script>
@@ -23,9 +23,11 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],tod
 const fresh=()=>({tasks:[],events:[],projects:[],reminders:[],notes:[],goals:[],routine:[{id:uid(),title:"Plan the day",done:false},{id:uid(),title:"Work on SentinelX",done:false},{id:uid(),title:"Learn or practise a skill",done:false},{id:uid(),title:"Review the day",done:false}],routineDate:today(),profile:{name:"Samuel"}});
 const STORAGE_KEY="personalCommandCentre";let db;try{const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("samuelCC");db=Object.assign(fresh(),JSON.parse(saved||"{}"));if(!db.profile)db.profile={name:"Samuel"};if(!db.profile.name)db.profile.name="Samuel"}catch(e){db=fresh()}
 let view="dashboard",edit=null,monthDate=new Date(),selected=today();
+const PUSH_ACCESS_KEY="pccPushAccessToken";
+const PUSH_ACTIVE_KEY="pccPushActive";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"No date";
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db))}catch(e){say("Could not save this workspace on this device.")}render()}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db))}catch(e){say("Could not save this workspace on this device.")}render();if(localStorage.getItem(PUSH_ACTIVE_KEY)==="1")syncReminders().catch(e=>{console.warn("Reminder sync failed",e);setNotifyStatus("Reminder sync failed: "+e.message)})}
 function say(t){let x=$("#toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2200)}
 function go(v){if(v==="more")v="settings";view=v;$$(".view").forEach(x=>x.classList.toggle("active",x.id==="v-"+v));$$("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===v));let names={dashboard:`Good day, ${esc(db.profile.name||"Samuel")}.`,tasks:"Your tasks",calendar:"Your calendar",projects:"Your projects",reminders:"Your reminders",routine:"Your daily routine",notes:"Your notes & ideas",goals:"Your goals",settings:"Workspace settings"};$("#heading").innerHTML=names[v];scrollTo(0,0)}
 $$("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.view));$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -214,7 +216,75 @@ seedIntegratedWorkspace();
 
 const notifyStatus=$("#notifyStatus");
 function setNotifyStatus(message){if(notifyStatus)notifyStatus.textContent=message}
+function pushAccessToken(){return localStorage.getItem(PUSH_ACCESS_KEY)||""}
+async function pushApi(path,body){
+  const token=pushAccessToken();
+  if(!token)throw new Error("Save the workspace notification access token in Settings first.");
+  const response=await fetch(path,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+    body:JSON.stringify(body||{})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||("Request failed ("+response.status+")"));
+  return result;
+}
+function base64UrlToUint8Array(value){
+  const padding="=".repeat((4-value.length%4)%4);
+  const raw=atob((value+padding).replace(/-/g,"+").replace(/_/g,"/"));
+  const bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  return bytes;
+}
+async function readPushConfig(){
+  const response=await fetch("/api/push/config",{cache:"no-store"});
+  const config=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(config.error||"Could not read notification server status.");
+  return config;
+}
+async function syncReminders(){
+  if(localStorage.getItem(PUSH_ACTIVE_KEY)!=="1"||!pushAccessToken())return;
+  const now=Date.now();
+  const reminders=db.reminders.filter(r=>!r.done&&r.date&&r.time).map(r=>{
+    const dueAt=new Date(r.date+"T"+r.time+":00").getTime();
+    return {
+      id:String(r.id),
+      title:String(r.title||"Reminder").slice(0,180),
+      body:String(r.details||"It's time for this reminder.").slice(0,900),
+      dueAt
+    };
+  }).filter(r=>Number.isFinite(r.dueAt)&&r.dueAt>now-24*60*60*1000&&r.dueAt<now+366*24*60*60*1000);
+  return pushApi("/api/reminders/sync",{reminders});
+}
+async function enableBackgroundPush(){
+  if(!("Notification" in window)||!("serviceWorker" in navigator)||!("PushManager" in window)){
+    throw new Error("This browser does not support background push. Try the latest Chrome on Android.");
+  }
+  if(!pushAccessToken())throw new Error("Save the workspace notification access token in Settings first.");
+  const config=await readPushConfig();
+  if(!config.configured){
+    throw new Error("The notification backend is not fully connected yet. Missing: "+(config.missing||[]).join(", "));
+  }
+  const permission=await Notification.requestPermission();
+  if(permission!=="granted")throw new Error("Notification permission was not granted.");
+  await navigator.serviceWorker.register("/sw.js",{scope:"/"});
+  const registration=await navigator.serviceWorker.ready;
+  let subscription=await registration.pushManager.getSubscription();
+  if(!subscription){
+    if(!config.publicKey)throw new Error("The server is missing its Web Push public key.");
+    subscription=await registration.pushManager.subscribe({
+      userVisibleOnly:true,
+      applicationServerKey:base64UrlToUint8Array(config.publicKey)
+    });
+  }
+  await pushApi("/api/push/subscribe",{subscription:subscription.toJSON()});
+  localStorage.setItem(PUSH_ACTIVE_KEY,"1");
+  await syncReminders();
+  setNotifyStatus("Background push is connected on this device. Upcoming reminders are synced.");
+  say("Background notifications enabled");
+}
 function checkDueReminders(){
+  if(localStorage.getItem(PUSH_ACTIVE_KEY)==="1")return;
   if(!("Notification" in window)||Notification.permission!=="granted")return;
   let fired={};
   try{fired=JSON.parse(localStorage.getItem(STORAGE_KEY+"_fired")||"{}")}catch(e){}
@@ -234,27 +304,84 @@ function checkDueReminders(){
   if(changed){try{localStorage.setItem(STORAGE_KEY+"_fired",JSON.stringify(fired))}catch(e){}}
 }
 async function initNotifications(){
-  if(!("Notification" in window)){setNotifyStatus("This browser does not support notifications.");return}
-  setNotifyStatus(Notification.permission==="granted"?"Notifications are enabled. Reminders are checked while this app is open.":"Enable notifications to receive reminders while this app is open.");
+  if(!("Notification" in window)){
+    setNotifyStatus("This browser does not support notifications.");
+    return;
+  }
   checkDueReminders();
   setInterval(checkDueReminders,15000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDueReminders()});
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)){
+    setNotifyStatus("This browser supports only alerts while the app is open.");
+    return;
+  }
+  try{
+    await navigator.serviceWorker.register("/sw.js",{scope:"/"});
+    const registration=await navigator.serviceWorker.ready;
+    const config=await readPushConfig();
+    if(!config.configured){
+      setNotifyStatus("Background push is not connected on the server yet. Missing: "+(config.missing||[]).join(", ")+". App-open alerts remain available.");
+      return;
+    }
+    const subscription=await registration.pushManager.getSubscription();
+    if(!pushAccessToken()){
+      setNotifyStatus("Server is ready. Save the workspace notification access token in Settings, then set up notifications.");
+      return;
+    }
+    if(subscription){
+      await pushApi("/api/push/subscribe",{subscription:subscription.toJSON()});
+      localStorage.setItem(PUSH_ACTIVE_KEY,"1");
+      await syncReminders();
+      setNotifyStatus("Background push is connected on this device. Upcoming reminders are synced.");
+    }else{
+      setNotifyStatus("Server is ready. Tap Set up notifications to connect this device.");
+    }
+  }catch(error){
+    setNotifyStatus("Background push setup needs attention: "+error.message+". App-open alerts remain available.");
+  }
 }
-$("#notify").onclick=async()=>{
-  if(!("Notification" in window)){say("Notifications are not supported in this browser");return}
-  const permission=await Notification.requestPermission();
-  if(permission==="granted"){setNotifyStatus("Notifications are enabled. Reminders are checked while this app is open.");checkDueReminders();say("Notifications enabled")}
-  else{setNotifyStatus("Notification permission was not granted.");say("Permission not granted")}
+$("#savePushToken").onclick=async()=>{
+  const token=$("#pushAccessToken").value.trim();
+  if(token.length<32){say("Enter the full workspace notification access token");return}
+  localStorage.setItem(PUSH_ACCESS_KEY,token);
+  say("Notification access token saved on this device");
+  try{
+    const registration=await navigator.serviceWorker.ready;
+    const subscription=await registration.pushManager.getSubscription();
+    if(subscription){
+      const config=await readPushConfig();
+      if(!config.configured)throw new Error("The notification backend is not fully connected yet.");
+      await pushApi("/api/push/subscribe",{subscription:subscription.toJSON()});
+      localStorage.setItem(PUSH_ACTIVE_KEY,"1");
+      await syncReminders();
+      setNotifyStatus("Background push is connected. Your upcoming reminders have been synced.");
+    }else{
+      setNotifyStatus("Access token saved. Open Reminders and tap Set up notifications.");
+    }
+  }catch(error){
+    setNotifyStatus("Access token saved. Finish device setup from Reminders: "+error.message);
+  }
 };
-$("#testNotify").onclick=()=>{
+$("#notify").onclick=async()=>{
+  try{await enableBackgroundPush()}
+  catch(error){setNotifyStatus(error.message);say("Could not enable background push")}
+};
+$("#testNotify").onclick=async()=>{
+  if(localStorage.getItem(PUSH_ACTIVE_KEY)==="1"&&pushAccessToken()){
+    try{
+      await pushApi("/api/push/test",{});
+      say("Test push sent. Check your notification bar.");
+    }catch(error){setNotifyStatus("Test push failed: "+error.message);say("Could not send test notification")}
+    return;
+  }
   if(!("Notification" in window)){say("Notifications are not supported");return}
-  if(Notification.permission!=="granted"){say("Enable notifications first");return}
-  try{new Notification("Command Centre test",{body:"Your browser notifications are working on this device."});say("Test notification displayed")}
-  catch(e){say("Could not display the test notification")}
+  if(Notification.permission!=="granted"){say("Set up notifications first");return}
+  try{new Notification("Command Centre test",{body:"Browser notifications are working while this app is open."});say("Test notification displayed")}
+  catch(error){say("Could not display the test notification")}
 };
 $("#saveProfile").onclick=()=>{db.profile.name=$("#profile").value.trim()||"Samuel";save();say("Profile saved")};
 $("#export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.href=u;a.download="samuel-command-centre-backup.json";a.click();URL.revokeObjectURL(u)};
 $("#import").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!["tasks","events","projects","reminders","notes","goals","routine"].every(k=>Array.isArray(x[k])))throw 0;if(confirm("Replace current workspace with this backup?")){db={...fresh(),...x};save();say("Backup restored")}}catch(err){alert("Invalid backup file")}e.target.value=""};
 $("#clear").onclick=()=>{if(confirm("Permanently delete all workspace data saved in this browser?")){db=fresh();save();say("Workspace cleared")}};
-$("#dateLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).toUpperCase();initNotifications();render();go("dashboard");
+if($("#pushAccessToken"))$("#pushAccessToken").value=localStorage.getItem("pccPushAccessToken")||"";$("#dateLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).toUpperCase();initNotifications();render();go("dashboard");
 </script></body></html>
